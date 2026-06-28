@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "betting-prediction-engine"
+version = "0.1.0"
+description = "Motor de predicción deportiva basado en Poisson"
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.0.0",
+    "fastapi>=0.100.0", # Lo instalamos de una vez aunque se use después
+    "uvicorn>=0.23.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "ruff>=0.0.280",   # Linter ultra rápido en Rust (reemplaza flake8)
+    "black>=23.7.0",   # Formateador de código
+    "mypy>=1.5.0",     # Verificador de tipos estáticos
+]
+
+[tool.black]
+line-length = 88
+target-version = ['py310']
+
+[tool.ruff]
+line-length = 88
+select = ["E", "F", "I"] # Errores, fallos y ordenamiento de imports (isort)
+
+[tool.mypy]
+strict = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
